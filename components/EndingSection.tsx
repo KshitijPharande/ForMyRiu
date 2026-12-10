@@ -59,7 +59,7 @@ export default function EndingSection() {
     });
 
     // Prefill WhatsApp text
-    const text = encodeURIComponent(`Kshitij, I want to claim my period coupon: "${couponName}"! 🎟️💖`);
+    const text = encodeURIComponent(`Kshitij, I want to claim my love coupon: "${couponName}"! 🎟️💖`);
     const whatsappUrl = `https://api.whatsapp.com/send?phone=918796644348&text=${text}`;
     
     // Open WhatsApp in a new tab
@@ -69,7 +69,7 @@ export default function EndingSection() {
   const coupons = [
     { id: "massage", emoji: "💆‍♀️🕯️", name: "Cozy Mood + Full Body Massage" },
     { id: "food", emoji: "🍔🍦", name: "Favorite Food & Ice Cream Delivery" },
-    { id: "bike", emoji: "🏍️✨", name: "Night Bike Ride" },
+    { id: "bike", emoji: "🏍️✨", name: "Bike Ride" },
     { id: "rest", emoji: "👑", name: "Whole Day Exclusive Rest Day", desc: "Kshitij serves as your personal attendant, and he can't say no to anything! 💖" }
   ];
 
@@ -150,7 +150,7 @@ export default function EndingSection() {
               <div className="text-center mb-6">
                 <span className="text-3xl">🌸</span>
                 <h3 className="font-dancing text-3xl text-[#D4A5A5] mt-2">Your Comfort Kit</h3>
-                <p className="text-xs text-[#4A4A4A]/50 mt-1">I know you&apos;re hurting and I wish I was right there to hold you. Here is a little virtual care package from me to you, Ria! 💕</p>
+                <p className="text-xs text-[#4A4A4A]/50 mt-1">Whenever you need a little boost or a reminder of how amazing you are, here is a cozy care package made just for you, Ria! 💕</p>
               </div>
 
               {/* Main Content (Tabs) */}
@@ -198,9 +198,9 @@ export default function EndingSection() {
                         >
                           <span className="text-3xl">🧸</span>
                         </motion.div>
-                        <h4 className="font-semibold text-sm text-[#4A4A4A] mb-1.5">Warm Belly Cuddles Applied!</h4>
+                        <h4 className="font-semibold text-sm text-[#4A4A4A] mb-1.5">Warm Cuddles Applied!</h4>
                         <p className="text-[10.5px] text-[#4A4A4A]/60 leading-relaxed">
-                          Imagine a hot water bag wrapped in a fluffy blanket warming your tummy while my fingers run slowly through your hair. You can rest your head on my lap, close your eyes, and feel completely safe. I am right there holding you tight! 💆‍♀️🔥💕
+                          Imagine being wrapped in the softest blanket with my arms around you, my fingers running slowly through your hair while all your stress melts away. Rest your head on my shoulder, breathe easy, and know you are so deeply loved. 🧸💕
                         </p>
                       </div>
                     )}
@@ -209,7 +209,7 @@ export default function EndingSection() {
                     {surpriseTab === "coupons" && (
                       <div className="space-y-3">
                         <h4 className="font-semibold text-xs text-[#4A4A4A]/80 mb-2 border-b border-[#E8B4B8]/15 pb-1 flex items-center gap-1.5">
-                          <Sparkles className="w-3.5 h-3.5 text-[#D4A5A5]" /> Redeem your Period Coupons:
+                          <Sparkles className="w-3.5 h-3.5 text-[#D4A5A5]" /> Redeem your Love Coupons:
                         </h4>
                         <div className="space-y-2 max-h-[190px] overflow-y-auto pr-1 scrollbar-thin">
                           {coupons.map((coupon) => {
@@ -255,8 +255,8 @@ export default function EndingSection() {
                     {surpriseTab === "letter" && (
                       <div className="text-left font-montserrat text-[10.5px] text-[#4A4A4A]/70 leading-relaxed max-h-[220px] overflow-y-auto pr-1">
                         <p className="font-dancing text-xl text-[#D4A5A5] mb-2">My Dearest Ria,</p>
-                        <p className="mb-2">I hate knowing you&apos;re in pain when all I want is to wrap you up in the warmest hug and take care of you.</p>
-                        <p className="mb-2">Whenever things feel heavy or tiring, remember I&apos;m always right here in your corner, ready to spoil you and make you smile. You are the strongest, prettiest girl in the world, my Bunny, even on the tough days.</p>
+                        <p className="mb-2">Whenever you ever doubt yourself for even a second, I want you to read this and remember who you are. You are enough, more than enough, in every single way.</p>
+                        <p className="mb-2">You are so strong, driven, and ambitious, and I see how hard you work for your dreams. You are going to be so successful and achieve everything you set your mind to, and I will always be right here cheering the loudest for you, my Bunny.</p>
                         <p className="text-right italic mt-2 font-dancing text-base text-[#D4A5A5]">- Xitij 💖</p>
                       </div>
                     )}

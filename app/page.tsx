@@ -11,7 +11,6 @@ import FloatingHearts from "@/components/FloatingHearts";
 import CursorTrail from "@/components/CursorTrail";
 import EndingSection from "@/components/EndingSection";
 import Navbar from "@/components/Navbar";
-import IeltsLock from "@/components/IeltsLock";
 
 export default function Home() {
   const [showIntro, setShowIntro] = useState(true);
@@ -32,14 +31,12 @@ export default function Home() {
             <CursorTrail />
             <FloatingHearts />
             <FlowerSection />
-            <IeltsLock compactPreview>
-              <LetterSection />
-              <section className="py-20 px-6 max-w-6xl mx-auto relative z-10">
-                <CassettePlayer src="/song/song.mp3" label="Songs that remind me of you" disabled />
-              </section>
-              <NasaSection />
-              <EndingSection />
-            </IeltsLock>
+            <LetterSection />
+            <section className="py-20 px-6 max-w-6xl mx-auto relative z-10">
+              <CassettePlayer src="/song/song.mp3" label="Songs that remind me of you" />
+            </section>
+            <NasaSection />
+            <EndingSection />
           </div>
         )}
       </AnimatePresence>

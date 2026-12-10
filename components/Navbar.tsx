@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Lock } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -17,9 +17,9 @@ export default function Navbar() {
   const delay = isHome ? 2.5 : 0;
 
   const links = [
-    { href: "/", label: "Home", locked: false },
-    { href: "/jar", label: "Surprise #2", locked: true },
-    { href: "/netflix", label: "Surprise #3", locked: true },
+    { href: "/", label: "Home" },
+    { href: "/jar", label: "Sorry Jar" },
+    { href: "/netflix", label: "Riaflix" },
   ];
 
   return (
@@ -39,12 +39,11 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`font-dancing text-2xl transition-colors hover:text-[#D9A3A7] inline-flex items-center gap-1.5 ${
+                className={`font-dancing text-2xl transition-colors hover:text-[#D9A3A7] ${
                   isActive ? "text-[#D9A3A7]" : "text-charcoal"
                 }`}
               >
                 {link.label}
-                {link.locked && <Lock className="w-3.5 h-3.5 text-[#D9A3A7]/70" />}
               </Link>
             );
           })}
@@ -99,14 +98,13 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setIsOpen(false)}
-                      className={`font-dancing text-3xl transition-all duration-300 inline-flex items-center gap-2 ${
+                      className={`font-dancing text-3xl transition-all duration-300 inline-block ${
                         isActive 
                           ? "text-[#D4A5A5] font-semibold drop-shadow-sm scale-105" 
                           : "text-[#4A4A4A]/70 hover:text-[#D4A5A5]"
                       }`}
                     >
                       {link.label}
-                      {link.locked && <Lock className="w-4 h-4 text-[#D9A3A7]/70" />}
                     </Link>
                   </motion.div>
                 );
