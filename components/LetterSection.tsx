@@ -15,64 +15,92 @@ export default function LetterSection() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 1,
-        }
-      });
+    const mm = gsap.matchMedia();
 
-      // 1. Envelope flap opens
-      tl.to(envelopeFlapRef.current, {
-        rotateX: 180,
-        duration: 1,
-        ease: "power1.inOut",
-      })
-        // 2. Letter peeks out
-        .to(letterRef.current, {
-          yPercent: -15,
-          zIndex: 40,
+    mm.add(
+      {
+        isDesktop: "(min-width: 768px)",
+        isMobile: "(max-width: 767px)",
+      },
+      (context) => {
+        const { isDesktop } = context.conditions as { isDesktop: boolean };
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1,
+          },
+        });
+
+        // 1. Envelope flap opens
+        tl.to(envelopeFlapRef.current, {
+          rotateX: 180,
           duration: 1,
-          ease: "power2.out",
+          ease: "power1.inOut",
         })
-        // 3. Envelope falls away, Letter moves to center and scales up
-        .to([envelopeBackRef.current, envelopeFlapRef.current, envelopeFlapInsideRef.current, envelopeFrontRef.current], {
-          y: 800,
-          opacity: 0,
-          duration: 1.5,
-          ease: "power2.in",
-        })
-        .to(letterRef.current, {
-          yPercent: 0,
-          scale: 1.1,
-          duration: 1.5,
-          ease: "power2.out",
-        }, "<")
-        // 4. HUGE PAUSE so the letter stays perfectly readable on screen while scrolling
-        .to({}, { duration: 6 });
+          // 2. Letter peeks out
+          .to(letterRef.current, {
+            yPercent: -15,
+            zIndex: 40,
+            duration: 1,
+            ease: "power2.out",
+          })
+          // 3. Envelope falls away, Letter moves to center (avoid scaling past mobile viewport)
+          .to(
+            [
+              envelopeBackRef.current,
+              envelopeFlapRef.current,
+              envelopeFlapInsideRef.current,
+              envelopeFrontRef.current,
+            ],
+            {
+              y: 800,
+              opacity: 0,
+              duration: 1.5,
+              ease: "power2.in",
+            }
+          )
+          .to(
+            letterRef.current,
+            {
+              yPercent: 0,
+              scale: isDesktop ? 1.1 : 1,
+              duration: 1.5,
+              ease: "power2.out",
+            },
+            "<"
+          )
+          // 4. Pause so the letter stays readable while scrolling
+          .to({}, { duration: 6 });
+      },
+      containerRef
+    );
 
-    }, containerRef);
-
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
-    <section ref={containerRef} className="relative w-full h-[300vh] bg-[#FFF5F5]">
-      <div className="sticky top-0 h-screen flex flex-col items-center justify-center p-6 overflow-hidden">
-        <div className="relative w-full max-w-2xl aspect-[4/5] sm:aspect-[1/1] md:aspect-[3/2] perspective-[1500px]">
+    <section ref={containerRef} className="relative w-full h-[240vh] md:h-[300vh] bg-[#FFF5F5]">
+      <div className="sticky top-0 h-screen flex flex-col items-center justify-center px-4 py-6 md:p-6 overflow-hidden">
+        <div className="relative w-full max-w-2xl min-h-[430px] aspect-[3/4] sm:min-h-0 sm:aspect-[1/1] md:aspect-[3/2] perspective-[1500px]">
           {/* Envelope Back */}
-          <div ref={envelopeBackRef} className="absolute inset-0 bg-gradient-to-br from-[#D9A3A7] to-[#C99397] rounded-xl shadow-inner z-0 border border-white/20"></div>
+          <div
+            ref={envelopeBackRef}
+            className="absolute inset-0 bg-gradient-to-br from-[#D9A3A7] to-[#C99397] rounded-xl shadow-inner z-0 border border-white/20"
+          ></div>
 
           {/* Letter */}
           <div
             ref={letterRef}
-            className="absolute inset-x-2 top-2 bottom-2 md:inset-x-4 md:top-4 md:bottom-4 bg-[#FFFDFD] rounded-lg shadow-2xl p-6 md:p-8 z-10 flex flex-col justify-center overflow-hidden border border-[#F5E6E8]"
-            style={{ backgroundImage: "radial-gradient(#F5E6E8 1px, transparent 1px)", backgroundSize: "20px 20px" }}
+            className="absolute inset-x-2 top-2 bottom-2 md:inset-x-4 md:top-4 md:bottom-4 bg-[#FFFDFD] rounded-lg shadow-2xl p-5 sm:p-6 md:p-8 z-10 flex flex-col justify-center overflow-y-auto border border-[#F5E6E8]"
+            style={{
+              backgroundImage: "radial-gradient(#F5E6E8 1px, transparent 1px)",
+              backgroundSize: "20px 20px",
+            }}
           >
-            <div className="font-dancing text-lg md:text-xl text-charcoal space-y-2 md:space-y-3 leading-relaxed">
+            <div className="font-dancing text-[17px] sm:text-lg md:text-xl text-charcoal space-y-2 md:space-y-3 leading-relaxed">
               <p className="text-xl md:text-2xl font-bold text-[#E8B4B8]">My Dearest Ria,</p>
               <p>
                 From the moment you entered my life, everything has become so much brighter.
@@ -82,8 +110,13 @@ export default function LetterSection() {
                 Your smile is my favorite thing in the world, and I promise to spend my days trying to be the reason for it.
                 Thank you for being you.
               </p>
-              <p>I Love you the Most <span className="text-[#E8B4B8]">❤️</span> </p>
-              <p className="pt-1 md:pt-2 text-right">Forever Yours, <br /><span className="text-[#E8B4B8]">Your Kshitij</span></p>
+              <p>
+                I Love you the Most <span className="text-[#E8B4B8]">❤️</span>
+              </p>
+              <p className="pt-1 md:pt-2 text-right">
+                Forever Yours, <br />
+                <span className="text-[#E8B4B8]">Your Kshitij</span>
+              </p>
             </div>
           </div>
 
@@ -110,7 +143,12 @@ export default function LetterSection() {
           <div
             ref={envelopeFlapInsideRef}
             className="absolute top-0 inset-x-0 h-[65%] bg-gradient-to-t from-[#D9A3A7] to-[#C99397] z-25 origin-top border-t-[3px] border-[#D4AF37]"
-            style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)", transform: "rotateX(180deg)", transformStyle: "preserve-3d", backfaceVisibility: "hidden" }}
+            style={{
+              clipPath: "polygon(0 0, 100% 0, 50% 100%)",
+              transform: "rotateX(180deg)",
+              transformStyle: "preserve-3d",
+              backfaceVisibility: "hidden",
+            }}
           ></div>
 
           {/* Envelope Front (Bottom) */}
@@ -121,7 +159,7 @@ export default function LetterSection() {
           ></div>
         </div>
 
-        <p className="absolute bottom-10 font-montserrat text-sm text-charcoal/50 tracking-widest uppercase z-0">
+        <p className="absolute bottom-6 md:bottom-10 font-montserrat text-sm text-charcoal/50 tracking-widest uppercase z-0">
           Keep scrolling
         </p>
       </div>

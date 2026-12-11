@@ -1,45 +1,23 @@
-"use client";
+import fs from "fs";
+import path from "path";
+import HomeClient from "@/components/HomeClient";
 
-import { useState } from "react";
-import { AnimatePresence } from "framer-motion";
-import IntroScreen from "@/components/IntroScreen";
-import FlowerSection from "@/components/FlowerSection";
-import LetterSection from "@/components/LetterSection";
-import CassettePlayer from "@/components/CassettePlayer";
-import NasaSection from "@/components/NasaSection";
-import FloatingHearts from "@/components/FloatingHearts";
-import CursorTrail from "@/components/CursorTrail";
-import EndingSection from "@/components/EndingSection";
-import Navbar from "@/components/Navbar";
+function getPolaroidImages(): string[] {
+  try {
+    const dir = path.join(process.cwd(), "public", "polaroids");
+    if (!fs.existsSync(dir)) return [];
+
+    return fs
+      .readdirSync(dir)
+      .filter((file) => /\.(jpe?g|png|webp|avif|gif)$/i.test(file))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+      .map((file) => `/polaroids/${file}`);
+  } catch {
+    return [];
+  }
+}
 
 export default function Home() {
-  const [showIntro, setShowIntro] = useState(true);
-
-  const handleIntroComplete = () => {
-    setShowIntro(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  return (
-    <main className="relative flex-1 w-full bg-blush font-sans">
-      <AnimatePresence mode="wait">
-        {showIntro ? (
-          <IntroScreen key="intro" onComplete={handleIntroComplete} />
-        ) : (
-          <div key="content" className="w-full relative z-10">
-            <Navbar />
-            <CursorTrail />
-            <FloatingHearts />
-            <FlowerSection />
-            <LetterSection />
-            <section className="py-20 px-6 max-w-6xl mx-auto relative z-10">
-              <CassettePlayer src="/song/song.mp3" label="Songs that remind me of you" />
-            </section>
-            <NasaSection />
-            <EndingSection />
-          </div>
-        )}
-      </AnimatePresence>
-    </main>
-  );
+  const polaroidImages = getPolaroidImages();
+  return <HomeClient polaroidImages={polaroidImages} />;
 }
